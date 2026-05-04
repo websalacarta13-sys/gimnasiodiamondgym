@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Gym - Santiago de Cuba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animación de objetos cayendo */
+        .falling-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid #d4af37;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            font-size: 0.9em;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* HERO CON VIDEO DE FONDO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(0,0,0,0.6) 0%,
+                rgba(0,0,0,0.4) 50%,
+                rgba(0,0,0,0.7) 100%
+            );
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 5em;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            color: #ccc;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: #d4af37;
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border: 2px solid #d4af37;
+            font-size: 1.1em;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: #d4af37;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: #d4af37;
+            border-radius: 3px;
+            animation: scrollWheel 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes scrollWheel {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 25px; }
+        }
+
+        /* Anuncios Scroll */
+        .announcements-bar {
+            background: #d4af37;
+            color: #000;
+            padding: 12px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .announcements-track {
+            display: flex;
+            animation: scroll 25s linear infinite;
+            white-space: nowrap;
+        }
+
+        .announcement-item {
+            padding: 0 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Secciones */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.8em;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 3px;
+            background: #d4af37;
+            margin: 20px auto 0;
+        }
+
+        /* Sobre Nosotros */
+        .about {
+            background: #111;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #d4af37;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .about-text p {
+            line-height: 1.9;
+            color: #aaa;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        .about-image {
+            background: linear-gradient(45deg, #1a1a1a, #2d2d2d);
+            height: 450px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #d4af37;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .about-image::before {
+            content: '💎';
+            font-size: 10em;
+            opacity: 0.2;
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            padding: 50px 35px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #d4af37;
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            color: #d4af37;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            color: #888;
+            line-height: 1.7;
+        }
+
+        /* Opiniones */
+        .reviews {
+            background: #0f0f0f;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+        }
+
+        .review-card {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 5px solid #d4af37;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .review-card::before {
+            content: '"';
+            font-size: 5em;
+            color: #d4af37;
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .review-text {
+            font-style: italic;
+            line-height: 1.9;
+            color: #ccc;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            font-size: 1.05em;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-avatar {
+            width: 55px;
+            height: 55px;
+            background: #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            font-size: 1.3em;
+        }
+
+        .reviewer-info h4 {
+            color: #d4af37;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .reviewer-info .stars {
+            color: #d4af37;
+            font-size: 1.1em;
+        }
+
+        .review-source {
+            margin-top: 15px;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Galería */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            height: 280px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #333;
+            transition: all 0.4s;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: #d4af37;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .gallery-item span {
+            font-size: 3.5em;
+            opacity: 0.5;
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover span {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* Ubicación */
+        .location {
+            background: #111;
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .location-info h3 {
+            color: #d4af37;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6em;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .location-info p {
+            color: #aaa;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05em;
+        }
+
+        .location-info .icon {
+            color: #d4af37;
+            font-size: 1.3em;
+            min-width: 25px;
+        }
+
+        .map-container {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #d4af37;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: #666;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 35px;
+            background: #d4af37;
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .map-link:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Horarios */
+        .schedule {
+            background: #0a0a0a;
+            text-align: center;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 15px;
+            margin-top: 50px;
+        }
+
+        .schedule-day {
+            background: #1a1a1a;
+            padding: 25px 15px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            transition: all 0.4s;
+        }
+
+        .schedule-day:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.1);
+        }
+
+        .schedule-day h4 {
+            color: #d4af37;
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .schedule-day p {
+            color: #aaa;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        /* Stats Counter */
+        .stats {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            padding: 80px 20px;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3em;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9em;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 60px 20px 20px;
+            border-top: 4px solid #d4af37;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            color: #d4af37;
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 1.3em;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #888;
+            line-height: 1.9;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+            font-size: 1em;
+        }
+
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            transition: all 0.3s;
+            font-size: 1.2em;
+        }
+
+        .social-links a:hover {
+            background: #d4af37;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Mini Anuncios Flotantes */
+        .floating-ads {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mini-ad {
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: #000;
+            padding: 18px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9em;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            animation: pulse 2.5s infinite;
+            cursor: pointer;
+            max-width: 280px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid #000;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(212, 175, 55, 0.3); }
+        }
+
+        .mini-ad:hover {
+            animation: none;
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 3em;
+                letter-spacing: 4px;
+            }
+
+            .hero-content .subtitle {
+                font-size: 1.1em;
+            }
+
+            .about-grid,
+            .location-content,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .schedule-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .floating-ads {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .mini-ad {
+                padding: 12px 15px;
+                font-size: 0.75em;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Objetos Cayendo -->
+    <div class="falling-container" id="fallingContainer"></div>
+
+    <!-- Anuncios Scroll -->
+    <div class="announcements-bar">
+        <div class="announcements-track" id="announcementsTrack">
+            <div class="announcement-item">🔥 ¡NUEVO! Clases de CrossFit todos los días</div>
+            <div class="announcement-item">💪 Entrenamiento Personalizado Disponible</div>
+            <div class="announcement-item">🏋️ Equipamiento Profesional de Última Generación</div>
+            <div class="announcement-item">⭐ Primera Semana GRATIS para nuevos miembros</div>
+            <div class="announcement-item">🥇 Entrenadores Certificados y Experimentados</div>
+            <div class="announcement-item">🔥 ¡NUEVO! Clases de CrossFit todos los días</div>
+            <div class="announcement-item">💪 Entrenamiento Personalizado Disponible</div>
+            <div class="announcement-item">🏋️ Equipamiento Profesional de Última Generación</div>
+            <div class="announcement-item">⭐ Primera Semana GRATIS para nuevos miembros</div>
+            <div class="announcement-item">🥇 Entrenadores Certificados y Experimentados</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Diamond <span>Gym</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO CON VIDEO DE FONDO -->
+    <section class="hero" id="inicio">
+        <div class="video-background">
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-man-doing-weight-lifting-in-a-gym-4087-large.mp4" type="video/mp4">
+                <!-- Fallback: si el video no carga, se muestra el poster -->
+            </video>
+        </div>
+        <div class="video-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="subtitle">Bienvenido a</div>
+            <h1>Diamond Gym</h1>
+            <p>El gimnasio más completo de Santiago de Cuba.<br>Donde la excelencia se forja y los límites se superan.</p>
+            <a href="#contacto" class="btn">¡Únete Ahora!</a>
+        </div>
+
+        <div class="scroll-indicator" onclick="document.getElementById('nosotros').scrollIntoView({behavior: 'smooth'})">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="about" id="nosotros">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>La Mejor Experiencia Fitness en Santiago</h3>
+                <p>Ubicados en el corazón de Santiago de Cuba, en <strong>25MM+8MR, Calle A</strong>, Diamond Gym es el destino preferido para quienes buscan resultados reales y un ambiente profesional.</p>
+                <p>Contamos con instalaciones completas, equipamiento de alta calidad y un equipo de entrenadores certificados dedicados a ayudarte a alcanzar tus objetivos físicos.</p>
+                <p>Ya sea que busques ganar masa muscular, perder peso o mejorar tu condición física general, en Diamond Gym encontrarás el ambiente perfecto para transformar tu cuerpo y mente.</p>
+                <a href="#ubicacion" class="btn" style="margin-top: 20px;">Ver Ubicación</a>
+            </div>
+            <div class="about-image"></div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Miembros Activos</p>
+            </div>
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Entrenadores Pro</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Equipos de Última Gen</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Disponibilidad</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏋️</div>
+                <h3>Pesas Libres</h3>
+                <p>Zona completa de pesas libres con mancuernas, barras y discos de competición para entrenamientos de fuerza intensos.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏃</div>
+                <h3>Cardio</h3>
+                <p>Área de cardio equipada con cintas, elípticas y bicicletas estáticas para quemar calorías y mejorar tu resistencia.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🥊</div>
+                <h3>Clases Grupales</h3>
+                <p>CrossFit, spinning, yoga y más. Clases dinámicas dirigidas por instructores profesionales altamente capacitados.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💪</div>
+                <h3>Máquinas</h3>
+                <p>Equipamiento profesional de última generación para trabajar cada grupo muscular con precisión y seguridad.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👨‍🏫</div>
+                <h3>Entrenadores</h3>
+                <p>Personal certificado y experimentado que te guiará en cada paso de tu transformación física personalizada.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚿</div>
+                <h3>Vestuarios</h3>
+                <p>Instalaciones limpias y modernas con lockers privados, duchas y todo lo necesario para tu comodidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opiniones -->
+    <section class="reviews" id="opiniones">
+        <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <p class="review-text">Recomendado, buenos entrenadores, buena atención de parte del personal de recepción y muy completo el lugar, sin duda si regreso a Santiago repetiré.</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">A</div>
+                    <div class="reviewer-info">
+                        <h4>Usuario de TripAdvisor</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-source">Opinión verificada en TripAdvisor - Marzo 2025</p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">Un gimnasio muy completo en Santiago de Cuba. El ambiente es profesional y motivador. Los entrenadores realmente saben lo que hacen.</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">M</div>
+                    <div class="reviewer-info">
+                        <h4>Miembro Diamond</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-source">Miembro activo desde 2024</p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">Excelente atención y muy buen equipamiento. Es el mejor gimnasio que he visitado en la provincia. Definitivamente vale la pena.</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">J</div>
+                    <div class="reviewer-info">
+                        <h4>Cliente Frecuente</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-source">Reseña de Google Maps</p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">El lugar tiene todo lo que necesitas para un entrenamiento completo. Desde pesas hasta cardio. El personal es muy amable y profesional.</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">R</div>
+                    <div class="reviewer-info">
+                        <h4>Atleta Local</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-source">Recomendación local</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria">
+        <h2 class="section-title">Instalaciones</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><span>🏋️</span></div>
+            <div class="gallery-item"><span>💪</span></div>
+            <div class="gallery-item"><span>🏃</span></div>
+            <div class="gallery-item"><span>🥊</span></div>
+            <div class="gallery-item"><span>🚴</span></div>
+            <div class="gallery-item"><span>🏆</span></div>
+            <div class="gallery-item"><span>🎯</span></div>
+            <div class="gallery-item"><span>⚡</span></div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="location" id="ubicacion">
+        <h2 class="section-title">Encuéntranos</h2>
+        <div class="location-content">
+            <div class="location-info">
+                <h3>📍 Dirección</h3>
+                <p><span class="icon">📍</span> 25MM+8MR, Calle A, Santiago de Cuba, Cuba</p>
+                <p><span class="icon">🏙️</span> Santiago de Cuba, Provincia Santiago de Cuba</p>
+                <p><span class="icon">🌎</span> Cuba</p>
+                
+                <h3 style="margin-top: 30px;">📞 Contacto</h3>
+                <p><span class="icon">📱</span> +53 22 XX XX XX</p>
+                <p><span class="icon">✉️</span> info@diamondgym.cu</p>
+                
+                <h3 style="margin-top: 30px;">🕐 Horario</h3>
+                <p><span class="icon">🌅</span> Lunes a Viernes: 5:00 AM - 10:00 PM</p>
+                <p><span class="icon">🌞</span> Sábados: 6:00 AM - 6:00 PM</p>
+                <p><span class="icon">🌙</span> Domingos: 7:00 AM - 4:00 PM</p>
+                
+                <a href="https://www.google.com/maps/search/?api=1&query=25MM%2B8MR+Calle+A+Santiago+de+Cuba+Cuba" target="_blank" class="btn" style="margin-top: 20px;">Ver en Google Maps</a>
+            </div>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <p style="font-size: 4em; margin-bottom: 20px;">🗺️</p>
+                    <p style="font-size: 1.2em; margin-bottom: 10px;">Google Maps</p>
+                    <p style="margin-top: 10px; font-size: 0.95em; margin-bottom: 20px;">25MM+8MR, Calle A, Santiago de Cuba</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=25MM%2B8MR+Calle+A+Santiago+de+Cuba+Cuba" target="_blank" class="map-link">Abrir en Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horarios Detallados -->
+    <section class="schedule" id="horario">
+        <h2 class="section-title">Horario de Atención</h2>
+        <div class="schedule-grid">
+            <div class="schedule-day">
+                <h4>Lunes</h4>
+                <p>5:00 AM<br>-<br>10:00 PM</p>
+            </div>
+            <div class="schedule-day">
+                <h4>Martes</h4>
+                <p>5:00 AM<br>-<br>10:00 PM</p>
+            </div>
+            <div class="schedule-day">
+                <h4>Miércoles</h4>
+                <p>5:00 AM<br>-<br>10:00 PM</p>
+            </div>
+            <div class="schedule-day">
+                <h4>Jueves</h4>
+                <p>5:00 AM<br>-<br>10:00 PM</p>
+            </div>
+            <div class="schedule-day">
+                <h4>Viernes</h4>
+                <p>5:00 AM<br>-<br>10:00 PM</p>
+            </div>
+            <div class="schedule-day">
+                <h4>Sábado</h4>
+                <p>6:00 AM<br>-<br>6:00 PM</p>
+            </div>
+            <div class="schedule-day">
+                <h4>Domingo</h4>
+                <p>7:00 AM<br>-<br>4:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Diamond Gym</h3>
+                <p>El gimnasio más completo de Santiago de Cuba. Tu transformación comienza aquí.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#nosotros">Sobre Nosotros</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#opiniones">Opiniones</a>
+                <a href="#ubicacion">Ubicación</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📍 25MM+8MR, Calle A</p>
+                <p>Santiago de Cuba, Cuba</p>
+                <p>📱 +53 22 XX XX XX</p>
+                <p>✉️ info@diamondgym.cu</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Diamond Gym Santiago de Cuba. Todos los derechos reservados. 💎</p>
+        </div>
+    </footer>
+
+    <!-- Mini Anuncios Flotantes -->
+    <div class="floating-ads">
+        <div class="mini-ad">🔥 ¡1ª Semana GRATIS!</div>
+        <div class="mini-ad">💪 Únete Hoy</div>
+        <div class="mini-ad">⭐ Entrenadores Pro</div>
+    </div>
+
+    <script>
+        // Generar objetos cayendo
+        const fallingContainer = document.getElementById('fallingContainer');
+        const sportsItems = ['🏋️', '💪', '🏃', '🥊', '🚴', '🏆', '⚡', '🔥', '⭐', '🎯', '🥇', '🏅', '⚽', '🏀', '🏈'];
+        
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.className = 'falling-item';
+            item.textContent = sportsItems[Math.floor(Math.random() * sportsItems.length)];
+            item.style.left = Math.random() * 100 + '%';
+            item.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            item.style.animationDelay = Math.random() * 3 + 's';
+            item.style.fontSize = (Math.random() * 25 + 20) + 'px';
+            fallingContainer.appendChild(item);
+            
+            setTimeout(() => {
+                item.remove();
+            }, 12000);
+        }
+
+        // Crear objetos inicialmente
+        for(let i = 0; i < 20; i++) {
+            setTimeout(createFallingItem, i * 400);
+        }
+
+        // Seguir creando objetos
+        setInterval(createFallingItem, 1500);
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animación de entrada al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animación a elementos
+        document.querySelectorAll('.service-card, .review-card, .schedule-day, .gallery-item, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 0.7s ease';
+            observer.observe(el);
+        });
+
+        // Header transparente en hero
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.7)';
+            }
+        });
+
+        // Inicializar header transparente
+        document.querySelector('header').style.background = 'rgba(10, 10, 10, 0.7)';
+        document.querySelector('header').style.transition = 'background 0.3s';
+    </script>
+
+</body>
+</html>
